@@ -39,7 +39,7 @@
     .nav{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:22px}
     .brand{display:flex;align-items:center;gap:11px;flex:none}.brand-symbol{width:42px;height:42px;border:1px solid #B28F80;border-radius:50%;display:grid;place-items:center;font:italic 1.5rem Georgia,serif;color:#866247}
     .brand-name{font-family:'Playfair Display',Georgia,serif;font-size:1.32rem;line-height:1.08}.brand-name small{display:block;font:600 .53rem 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#75635a;margin-top:5px}
-    .nav-links{display:flex;gap:23px;align-items:center}.nav-links a{font-size:.83rem;font-weight:600;white-space:nowrap}.nav-links a:hover{color:#8B684F}.header-btn{min-height:44px;padding:11px 18px;font-size:.79rem}
+    .nav-links{display:flex;gap:23px;align-items:center}.nav-links a{font-size:.83rem;font-weight:600;white-space:nowrap}.nav-links a:hover{color:#8B684F}.header-btn{white-space:nowrap;flex:none;min-height:44px;padding:11px 18px;font-size:.79rem}
     .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;font-size:1.55rem;cursor:pointer}
     /* HERO */
     .hero{background:linear-gradient(120deg,#fbf7f3 0%,#f7ece8 55%,#efe2dd 100%);overflow:hidden}.hero-grid{min-height:650px;display:grid;grid-template-columns:1.13fr .87fr;align-items:center;gap:40px;padding:65px 0 85px}
@@ -158,6 +158,7 @@
       }
       .nav-links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
     }
+    @media(min-width:1051px){.site-header .nav{gap:clamp(8px,1vw,16px);width:min(calc(100% - 32px),1240px)}.nav-links{gap:clamp(9px,1.2vw,18px)}}
     @media(max-width:1050px){.nav-links{gap:13px}.nav-links a{font-size:.77rem}.header-btn{display:none}.benefit-grid{grid-template-columns:repeat(3,1fr)}.hero-grid{gap:15px}}
     @media (max-width: 880px) {
       html{scroll-padding-top:75px}
