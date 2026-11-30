@@ -198,6 +198,19 @@
       .photo-placeholder .about-monogram { position: absolute; left: 16px; bottom: 16px; z-index: 2; width: 150px; max-width: 40%; height: auto; box-sizing: border-box; border-radius: 50%; background: transparent; filter: brightness(0) invert(1) drop-shadow(0 1px 2px #30231f) drop-shadow(0 0 1px #30231f); }
       .gallery-tour { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #mentoria{background:#3a302f;color:#fff8f2}#mentoria h2{color:#fff8f2}#mentoria .lead{color:#f1e3d9}#mentoria .btn-gold{background:#f1dfcf;border-color:#f1dfcf;color:#40312c}#mentoria .btn-gold:hover{background:#fff8f2}#mentoria .btn:focus-visible{outline:3px solid #fff8f2;outline-offset:4px}.mentoria-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(30px,7vw,90px);align-items:center}.mentoria-fotos{position:relative;padding:0 9% 6% 0}.mentoria-retrato{width:100%;height:auto;border-radius:var(--radius)}.mentoria-material{position:absolute;bottom:0;right:0;width:32%;height:auto;border:4px solid var(--cream);border-radius:12px}.mentoria-grid .btn{margin-top:12px}@media(max-width:760px){.mentoria-grid{grid-template-columns:1fr}.mentoria-fotos{max-width:420px}}
+#mentoria{background:#3a302f;color:#fff8f2;box-shadow:0 0 0 100vmax #3a302f;clip-path:inset(0 -100vmax)}
+#mentoria .vip-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,86px);align-items:center}
+#mentoria .vip-photos{position:relative;padding:0 12% 8% 0;max-width:490px}
+#mentoria .vip-photos img{display:block;height:auto}
+#mentoria .vip-portrait{width:100%;border-radius:48% 48% 18px 18px}
+#mentoria .vip-book{position:absolute;right:1%;bottom:1%;width:33%;border:4px solid #ead9c9;border-radius:10px;transform:rotate(3deg)}
+#mentoria .vip-byline{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#efd4b3;margin:0 0 .7rem}
+#mentoria h2{color:#fff8f2;margin:0 0 1rem}
+#mentoria .vip-details{border-block:1px solid #78645c;padding:.9rem 0;color:#fff8f2;font-weight:600;margin:1.4rem 0 .8rem}
+#mentoria .vip-copy{max-width:46ch;color:#f4e8df}
+#mentoria .btn{margin-top:.7rem;background:#f1dfcf;color:#40312c;border-color:#f1dfcf}
+#mentoria .btn:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:720px){#mentoria .vip-layout{grid-template-columns:1fr}#mentoria .vip-photos{width:min(82%,340px);margin-inline:auto}}
 </style>
   <!-- SEO LOCAL: confirmar horário, canais e URL antes de publicar. -->
   <script type="application/ld+json">
@@ -434,15 +447,18 @@
     </section>
 
     <section class="section" id="mentoria" aria-labelledby="mentoria-title">
-      <div class="container mentoria-grid">
-        <div class="mentoria-fotos">
-          <img class="mentoria-retrato" src="images/mentoria-retrato.webp" width="640" height="641" loading="lazy" alt="Fabíola Donza">
-          <img class="mentoria-material" src="images/mentoria-material.webp" width="333" height="296" loading="lazy" alt="Caderno da mentoria com a inscrição Método Face Sculpt">
+      <div class="container vip-layout">
+        <div class="vip-photos">
+          <img class="vip-portrait" src="images/mentoria-retrato.webp" width="640" height="641" loading="lazy" alt="Fabíola Donza">
+          <img class="vip-book" src="images/mentoria-material.webp" width="333" height="296" loading="lazy" alt="Caderno da mentoria Método Face Sculpt">
         </div>
-        <div><h2 id="mentoria-title">Mentoria com Fabíola Donza</h2>
-          <p class="lead">Para profissionais recém-formados ou que estão ingressando na estética e querem conhecer o dia a dia da profissão com Fabíola Donza.</p>
-          <p>Os encontros são presenciais, individuais ou em grupo. Converse com a equipe sobre a duração e como participar.</p>
-          <a class="btn btn-gold" href="https://wa.me/5591982546847?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20mentoria%20com%20Fab%C3%ADola%20Donza.%20Como%20posso%20participar%3F" target="_blank" rel="noopener noreferrer">Tenho interesse na mentoria <span aria-hidden="true">↗</span></a>
+        <div>
+          <p class="vip-byline">Com Fabíola Donza</p>
+          <h2 id="mentoria-title">Mentoria VIP</h2>
+          <p class="vip-copy">Está começando na estética? Conheça o dia a dia da profissão com Fabíola Donza e traga suas dúvidas sobre os primeiros passos na área.</p>
+          <p class="vip-details">Presencial · Individual ou em grupo</p>
+          <p class="vip-copy">Converse com a equipe sobre datas, duração e como participar.</p>
+          <a class="btn btn-gold" href="https://wa.me/5591982546847?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Mentoria%20VIP%20com%20Fab%C3%ADola%20Donza.%20Quais%20s%C3%A3o%20as%20pr%C3%B3ximas%20datas%3F" target="_blank" rel="noopener noreferrer">Consultar mentoria no WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
