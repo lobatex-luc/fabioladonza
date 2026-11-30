@@ -780,6 +780,27 @@
     // Se a lista estiver indisponível, a página já contém os comparativos e suas legendas.
   }
 })();
+
+// On phones, give the external map a head start as the visitor approaches.
+(() => {
+  const frame = document.querySelector('#localizacao .map-frame iframe');
+  if (!frame || !window.matchMedia('(max-width: 880px)').matches) return;
+  const warmMap = () => {
+    frame.loading = 'eager';
+    frame.parentElement.classList.remove('reveal');
+  };
+  if (!('IntersectionObserver' in window)) {
+    warmMap();
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      warmMap();
+    }
+  }, {rootMargin: '3200px 0px'});
+  observer.observe(frame);
+})();
 </script>
 </body>
 </html>
