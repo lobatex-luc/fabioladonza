@@ -7,6 +7,13 @@ export const BASE_URL = "https://drafabioladonza.com.br";
 export const PASTA_NOVAS = "/wp-content/uploads/2026/12";
 export const PASTA_ANTIGAS = "/wp-content/uploads/2026/11";
 
+// O tema Hello Elementor limita .site-header e .site-footer a 1140px; no site estatico
+// essas faixas ocupam a tela toda, entao a versao do WordPress desfaz a limitacao.
+const CSS_WORDPRESS = `
+/* Ajustes exclusivos do WordPress: largura total do cabeçalho e do rodapé. */
+body .site-header:not(.dynamic-header),
+body .site-footer:not(.dynamic-footer){max-width:none;margin-inline:0;padding-left:0;padding-right:0}`;
+
 const NOMES_SECOES = {
   inicio: "Apresentação",
   sobre: "Sobre nós",
@@ -46,7 +53,7 @@ function montarBlocos(html) {
   const rodape = cauda.replace(/<script[\s\S]*?<\/script>/gi, "").trim();
 
   const blocos = [
-    { nome: "Estilos da página", html: [estilo, dados].filter(Boolean).join("\n") },
+    { nome: "Estilos da página", html: [estilo, `<style>${CSS_WORDPRESS}\n</style>`, dados].filter(Boolean).join("\n") },
     { nome: "Cabeçalho e navegação", html: cabecalho },
   ];
   for (const secao of secoes) {
