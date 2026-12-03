@@ -36,13 +36,6 @@ export async function carregarMapaMidias(raiz = process.cwd()) {
   for (const midia of backup.midias || []) {
     if (midia?.arquivo && midia?.url) mapa.set(midia.arquivo, midia.url);
   }
-  // Endereços atuais da biblioteca (scripts/wordpress/mapa-midias.mjs).
-  try {
-    const atuais = JSON.parse(await readFile(join(raiz, "wordpress/midias.json"), "utf8"));
-    for (const [arquivo, url] of Object.entries(atuais)) mapa.set(arquivo, url);
-  } catch {
-    // Sem o arquivo, ficam só os endereços do backup.
-  }
   return mapa;
 }
 
@@ -88,12 +81,6 @@ export async function gerarConteudo(mapaExtra = new Map(), raiz = process.cwd())
 
   const resolver = caminho => {
     if (mapa.has(caminho)) return mapa.get(caminho);
-    // A mesma mídia já publicada com outro formato (antes das imagens em WebP) continua valendo.
-    const semExtensao = caminho.replace(/\.[^.]+$/, "");
-    for (const extensao of [".webp", ".png", ".jpg", ".jpeg", ".MOV", ".mp4"]) {
-      const alternativa = semExtensao + extensao;
-      if (alternativa !== caminho && mapa.has(alternativa)) return mapa.get(alternativa);
-    }
     midiasParaEnviar.add(caminho);
     return `${BASE_URL}${PASTA_NOVAS}/${basename(caminho)}`;
   };
