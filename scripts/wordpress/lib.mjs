@@ -5,6 +5,7 @@ import { join, basename } from "node:path";
 
 export const BASE_URL = "https://drafabioladonza.com.br";
 export const PASTA_NOVAS = "/wp-content/uploads/2026/12";
+export const PASTA_ANTIGAS = "/wp-content/uploads/2026/11";
 
 const NOMES_SECOES = {
   inicio: "Apresentação",
@@ -38,10 +39,11 @@ function montarBlocos(html) {
   const corpo = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)[1];
 
   const secoes = [...corpo.matchAll(/<section[\s\S]*?<\/section>/gi)].map(m => m[0]);
-  const cabecalho = corpo.slice(0, corpo.search(/<section[\s\S]*?<\/section>/i)).trim();
-  const restoFinal = corpo.slice(corpo.lastIndexOf("</main>") + "</main>".length).trim();
-  const scripts = [...restoFinal.matchAll(/<script[\s\S]*?<\/script>/gi)].map(m => m[0]).join("\n");
-  const rodape = restoFinal.replace(/<script[\s\S]*?<\/script>/gi, "").trim();
+  const corte = corpo.search(/<section[\s\S]*?<\/section>/i);
+  const cabecalho = corpo.slice(0, corte).trim();
+  const cauda = corpo.slice(corpo.lastIndexOf("</main>") + "</main>".length).trim();
+  const scripts = [...cauda.matchAll(/<script[\s\S]*?<\/script>/gi)].map(m => m[0]).join("\n");
+  const rodape = cauda.replace(/<script[\s\S]*?<\/script>/gi, "").trim();
 
   const blocos = [
     { nome: "Estilos da página", html: [estilo, dados].filter(Boolean).join("\n") },
@@ -64,14 +66,39 @@ export async function gerarConteudo(mapaExtra = new Map(), raiz = process.cwd())
   const midiasParaEnviar = new Set();
   const ignoradas = [];
 
+  // caminho relativo a images/ -> URL publicada no WordPress
+  const nomes = new Map();
+  for (const [arquivo, url] of mapa) {
+    if (arquivo.startsWith("images/")) nomes.set(arquivo.slice("images/".length), url);
+  }
+
+  const resolver = caminho => {
+    if (mapa.has(caminho)) return mapa.get(caminho);
+    midiasParaEnviar.add(caminho);
+    return `${BASE_URL}${PASTA_NOVAS}/${basename(caminho)}`;
+  };
+
+  const mapaJS = JSON.stringify(Object.fromEntries(nomes));
+
   const reescrever = texto =>
-    texto.replace(/\b(src|poster|href)="([^"]*)"/g, (todo, atributo, valor) => {
-      if (!valor || /^(https?:|#|tel:|mailto:|data:|\/\/)/i.test(valor)) return todo;
-      const caminho = decodeURIComponent(valor.split("?")[0]);
-      if (mapa.has(caminho)) return `${atributo}="${mapa.get(caminho)}"`;
-      midiasParaEnviar.add(caminho);
-      return `${atributo}="${BASE_URL}${PASTA_NOVAS}/${basename(caminho)}"`;
-    });
+    texto
+      .replace(/\b(src|poster|href)="([^"]*)"/g, (todo, atributo, valor) => {
+        if (!valor || /^(https?:|#|tel:|mailto:|data:|\/\/)/i.test(valor)) return todo;
+        return `${atributo}="${resolver(decodeURIComponent(valor.split("?")[0]))}"`;
+      })
+      .replace(/url\(\s*(["']?)([^"'()]+)\1\s*\)/g, (todo, aspas, valor) => {
+        if (/^(https?:|data:|\/\/)/i.test(valor)) return todo;
+        return `url("${resolver(decodeURIComponent(valor.split("?")[0]))}")`;
+      })
+      // Os scripts montam caminhos com 'images/...', que não existem no WordPress.
+      .replace(
+        "const srcFor = path => 'images/' + encodeURIComponent(path);",
+        `const WP_MEDIA = ${mapaJS};\n    const srcFor = path => WP_MEDIA[path] || '${BASE_URL}${PASTA_ANTIGAS}/' + encodeURIComponent(path);`
+      )
+      .replace(
+        "url: 'images/mentoria/' + encodeURIComponent(name)",
+        `url: (${mapaJS})['mentoria/' + name] || '${BASE_URL}${PASTA_NOVAS}/' + encodeURIComponent(name)`
+      );
 
   const blocos = montarBlocos(html).map(bloco => ({
     nome: bloco.nome,
