@@ -209,6 +209,10 @@
 #mentoria h2{color:#fff8f2;margin:0 0 1rem}
 #mentoria .vip-details{border-block:1px solid #78645c;padding:.9rem 0;color:#fff8f2;font-weight:600;margin:1.4rem 0 .8rem}
 #mentoria .vip-copy{max-width:46ch;color:#f4e8df}
+#mentoria .mentoria-roll{margin-top:clamp(34px,5vw,64px)}
+#mentoria .mentoria-roll[hidden]{display:none}
+#mentoria .result-card figcaption strong{color:#fff8f2}
+#mentoria .result-card figcaption span{color:#e7d6c9}
 #mentoria .btn{margin-top:.7rem;background:#f1dfcf;color:#40312c;border-color:#f1dfcf}
 #mentoria .btn:focus-visible{outline:3px solid white;outline-offset:4px}
 @media(max-width:720px){#mentoria .vip-layout{grid-template-columns:1fr}#mentoria .vip-photos{width:min(82%,340px);margin-inline:auto}}
@@ -235,7 +239,7 @@
 #resultados .section-head { margin-bottom: clamp(24px, 3.5vh, 44px); }
 .results-group { gap: var(--gap); align-items: flex-start; }
 .result-card { flex: none; width: calc(2 * var(--half-card)); margin: 0; }
-#resultados .result-card .gallery-placeholder { width: 100%; padding: 0; }
+:is(#resultados, #mentoria) .result-card .gallery-placeholder { width: 100%; padding: 0; }
 .result-card figcaption { display: grid; justify-items: center; gap: 3px; padding: 12px 8px 2px; text-align: center; }
 .result-card figcaption strong { color: var(--ink); font: 500 1.32rem/1.25 'Playfair Display', Georgia, serif; }
 .result-card figcaption span { color: var(--muted); font: 400 .875rem/1.4 'DM Sans', Arial, sans-serif; }
@@ -246,7 +250,7 @@
     .results-window { --half-card: clamp(110px, min(15vw, calc((100svh - 382px) * .28125)), 210px); }
   }
 }
-#resultados .results-group :is(img, video) {
+:is(#resultados, #mentoria) .results-group :is(img, video) {
   position: static;
   display: block;
   width: 100%;
@@ -280,7 +284,7 @@
 </style>
 <style>
 #galeria .gallery-placeholder::after,
-#resultados .gallery-placeholder::after { inset: 6px; }
+:is(#resultados, #mentoria) .gallery-placeholder::after { inset: 6px; }
 #galeria .gallery-grid {
   --space-gap: 14px;
   gap: var(--space-gap);
@@ -460,6 +464,27 @@
           <p class="vip-details">Presencial · Individual ou em grupo</p>
           <p class="vip-copy">Converse com a equipe sobre datas, duração e como participar.</p>
           <a class="btn btn-gold" href="https://wa.me/5591982546847?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Mentoria%20VIP%20com%20Fab%C3%ADola%20Donza.%20Quais%20s%C3%A3o%20as%20pr%C3%B3ximas%20datas%3F" target="_blank" rel="noopener noreferrer">Consultar mentoria no WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="container mentoria-roll">
+        <div class="results-window">
+          <div class="results-track">
+            <div class="results-group">
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_1.webp" alt="Registro da Mentoria VIP com Fabíola Donza" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_2.webp" alt="Registro da Mentoria VIP com Fabíola Donza 2" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_3.webp" alt="Registro da Mentoria VIP com Fabíola Donza 3" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_4.webp" alt="Registro da Mentoria VIP com Fabíola Donza 4" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_5.webp" alt="Registro da Mentoria VIP com Fabíola Donza 5" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_6.webp" alt="Registro da Mentoria VIP com Fabíola Donza 6" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_7.webp" alt="Registro da Mentoria VIP com Fabíola Donza 7" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_8.webp" alt="Registro da Mentoria VIP com Fabíola Donza 8" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+              <figure class="result-card"><div class="gallery-placeholder"><img src="images/mentoria/Mentoria_9.webp" alt="Registro da Mentoria VIP com Fabíola Donza 9" loading="lazy" decoding="async"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <div class="results-controls" hidden>
+          <button type="button">← Anterior</button>
+          <button type="button">Próxima →</button>
         </div>
       </div>
     </section>
@@ -779,6 +804,106 @@
   } catch {
     // Se a lista estiver indisponível, a página já contém os comparativos e suas legendas.
   }
+})();
+
+// Rolo de fotos da Mentoria VIP: as fotos escritas abaixo e, quando a lista do
+// repositório estiver disponível, todos os arquivos numerados em images/mentoria/.
+(() => {
+  const section = document.getElementById('mentoria');
+  const roll = section.querySelector('.mentoria-roll');
+  if (!roll) return;
+  const viewport = roll.querySelector('.results-window');
+  const group = roll.querySelector('.results-group');
+  const controls = roll.querySelector('.results-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const authored = [...group.children];
+  function card(url, number) {
+    const figure = document.createElement('figure');
+    figure.className = 'result-card';
+    figure.innerHTML = '<div class="gallery-placeholder"></div><figcaption><strong>Mentoria VIP</strong><span>Registro do encontro</span></figcaption>';
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = 'Registro da Mentoria VIP com Fabíola Donza' + (number > 1 ? ' ' + number : '');
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    figure.querySelector('.gallery-placeholder').append(image);
+    return figure;
+  }
+  async function fromTree() {
+    const treeUrl = 'https://api.github.com/repos/lobatex-luc/fabioladonza/git/trees/main?recursive=1';
+    const response = await fetch(treeUrl, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('Rolo da mentoria indisponível');
+    const tree = (await response.json()).tree;
+    const pattern = /^mentoria[_-]?(\d+)\.(jpe?g|png|webp|avif)$/;
+    const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return tree
+      .filter(entry => entry.type === 'blob' && normalize(entry.path).startsWith('images/mentoria/'))
+      .map(entry => {
+        const name = entry.path.split('/').pop();
+        const match = normalize(name).match(pattern);
+        return match ? { url: 'images/mentoria/' + encodeURIComponent(name), number: Number(match[1]) } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.number - b.number);
+  }
+  const numberOf = figure => Number(figure.querySelector('img').getAttribute('src').match(/mentoria[_-]?(\d+)/i)?.[1] || 0);
+  async function collect() {
+    let listed = [];
+    try {
+      listed = await fromTree();
+    } catch {
+      // Sem a lista do repositório, ficam as fotos já escritas nesta página.
+    }
+    if (!listed.length) return authored;
+    // As fotos escritas abaixo são a referência; a lista só acrescenta numerações novas.
+    const known = new Set(authored.map(numberOf));
+    const extra = listed.filter(item => !known.has(item.number)).map(item => card(item.url, item.number));
+    return [...authored, ...extra].sort((a, b) => numberOf(a) - numberOf(b));
+  }
+  function prepare(cards) {
+    if (!cards.length) return;
+    group.replaceChildren(...cards);
+    const hasNeighbor = group.children.length > 1;
+    if (hasNeighbor) group.prepend(group.lastElementChild);
+    viewport.classList.toggle('has-neighbor', hasNeighbor);
+    controls.hidden = !hasNeighbor;
+    roll.hidden = false;
+  }
+  let sliding = Promise.resolve();
+  function move(direction) {
+    sliding = sliding.then(async () => {
+      if (group.children.length < 2) return;
+      const forward = direction > 0;
+      const first = group.firstElementChild;
+      const step = group.children[1].offsetLeft - first.offsetLeft;
+      if (!forward) group.prepend(group.lastElementChild);
+      if (group.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const positions = forward ? [0, -step] : [-step, 0];
+        const animation = group.animate(
+          positions.map(x => ({ transform: 'translateX(' + x + 'px)' })),
+          { duration: 380, easing: 'cubic-bezier(.25,.8,.25,1)' }
+        );
+        await animation.finished.catch(() => {});
+      }
+      if (forward) group.append(first);
+    });
+  }
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  let touchStart;
+  viewport.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY };
+  });
+  viewport.addEventListener('pointercancel', () => { touchStart = null; });
+  viewport.addEventListener('pointerup', event => {
+    if (!touchStart || !event.isPrimary) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  });
+  prepare(authored);
+  collect().then(prepare);
 })();
 
 // On phones, give the external map a head start as the visitor approaches.
