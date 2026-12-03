@@ -36,6 +36,13 @@ export async function carregarMapaMidias(raiz = process.cwd()) {
   for (const midia of backup.midias || []) {
     if (midia?.arquivo && midia?.url) mapa.set(midia.arquivo, midia.url);
   }
+  // Endereços atuais da biblioteca (scripts/wordpress/mapa-midias.mjs).
+  try {
+    const atuais = JSON.parse(await readFile(join(raiz, "wordpress/midias.json"), "utf8"));
+    for (const [arquivo, url] of Object.entries(atuais)) mapa.set(arquivo, url);
+  } catch {
+    // Sem o arquivo, ficam só os endereços do backup.
+  }
   return mapa;
 }
 

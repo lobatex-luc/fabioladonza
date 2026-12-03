@@ -776,11 +776,13 @@
 
     const bySrc = new Map();
     const byName = new Map();
+    // A mesma foto pode aparecer como resultado_8.png, resultado_8.webp ou, na
+    // biblioteca do WordPress, resultado_8-1.webp: a numeração é o que importa.
+    const chave = texto => normalize(texto).replace(/\.[^.]+$/, '').replace(/-\d+$/, '');
     for (const card of group.children) {
       const src = card.querySelector('img, video').getAttribute('src');
-      const name = decodeURIComponent(src.split('/').pop());
       bySrc.set(src, card);
-      byName.set(normalize(name).replace(/\.[^.]+$/, '').replace('-', '_'), card);
+      byName.set(chave(decodeURIComponent(src.split('/').pop())), card);
     }
     const srcFor = path => 'images/' + encodeURIComponent(path);
     if (files.length === bySrc.size && files.every(file => bySrc.has(srcFor(file.path)))) return;
@@ -795,7 +797,10 @@
       // Conserva a legenda editada pela clínica se mudar a extensão do mesmo resultado.
       if (authored?.querySelector(tag)) {
         const copy = authored.cloneNode(true);
-        copy.querySelector(tag).setAttribute('src', src);
+        const midia = copy.querySelector(tag);
+        // No WordPress o card já aponta para a mídia publicada na biblioteca;
+        // no site estático ele passa a apontar para o arquivo do repositório.
+        if (!/^https?:/i.test(midia.getAttribute('src') || '')) midia.setAttribute('src', src);
         return copy;
       }
       const card = document.createElement('figure');
